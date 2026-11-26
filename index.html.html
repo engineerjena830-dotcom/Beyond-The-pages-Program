@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the Pages — Bible Study Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6EFE2; --ivory:#FBF7EE; --burgundy:#5B1626; --burgundy-deep:#3C0F1B;
+  --blush:#E9C7CB; --gold:#B2892F; --gold-bright:#C9A43F; --ink:#2B1C1A; --ink-soft:#5a4740;
+  --line: rgba(91,22,38,.22);
+  --bg:var(--cream); --surface:var(--ivory); --text:var(--ink); --text-soft:var(--ink-soft);
+  --accent:var(--burgundy); --accent-2:var(--gold);
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B120F; --surface:#241915; --text:#F2E6D8; --text-soft:#CBB7A6;
+    --accent:#D6A23A; --accent-2:#D6A23A; --line:rgba(214,162,58,.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B120F; --surface:#241915; --text:#F2E6D8; --text-soft:#CBB7A6;
+  --accent:#D6A23A; --accent-2:#D6A23A; --line:rgba(214,162,58,.3);
+  color-scheme: dark;
+}
+html{scroll-padding-top: calc(70px + env(safe-area-inset-top,0px));}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:'Lora',Georgia,'Times New Roman',serif; line-height:1.65; font-size:16px; height:100%;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--burgundy-deep);}
+h1,h2,h3,.disp{font-family:'Playfair Display',Georgia,serif;}
+img,svg{max-width:100%;}
+a{color:inherit;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+.hairline{border:none;border-top:1px dashed var(--line);margin:0;}
+
+/* NAV */
+header.nav{position:sticky; top:0; z-index:30; background:var(--burgundy-deep); color:#F3E6D4; padding-top:env(safe-area-inset-top,0px);}
+.navrow{display:flex; align-items:center; gap:18px; padding:14px 20px; max-width:1040px; margin:0 auto; overflow-x:auto; scrollbar-width:none;}
+.navrow::-webkit-scrollbar{display:none;}
+.brand{font-family:'Playfair Display',serif; font-weight:700; font-size:1.18rem; letter-spacing:.02em; white-space:nowrap; flex:0 0 auto; display:flex; align-items:center; gap:8px;}
+.brand .seal{width:21px;height:28px;flex:0 0 auto;}
+nav.links{display:flex; gap:4px; flex:1 1 auto;}
+nav.links a{white-space:nowrap; font-size:.92rem; padding:7px 11px; border-radius:2px; text-decoration:none; color:#E9D9C3; border-bottom:2px solid transparent; font-family:'Lora',serif;}
+nav.links a.active, nav.links a:hover{color:#fff; border-bottom-color:var(--accent-2);}
+.cta-pill{flex:0 0 auto; background:var(--accent-2); color:var(--burgundy-deep); font-weight:600; padding:8px 16px; border-radius:2px; text-decoration:none; font-size:.9rem; white-space:nowrap;}
+
+/* SECTIONS */
+section{padding:64px 0;}
+section.view{display:none;}
+section.view.active{display:block;}
+.eyebrow-rule{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.eyebrow-rule span{font-size:.82rem; letter-spacing:.04em; color:var(--accent);}
+.eyebrow-rule .r{flex:1; height:1px; background:var(--line);}
+
+/* HERO */
+.hero{background:
+  radial-gradient(ellipse at 15% 20%, rgba(178,137,47,.14), transparent 55%),
+  linear-gradient(180deg, var(--burgundy-deep), var(--burgundy) 65%, var(--burgundy-deep));
+  color:#F6E9D4; padding:72px 0 56px; position:relative; overflow:hidden;}
+.hero .wrap{position:relative; display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center;}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;}}
+.hero h1{font-size:clamp(2.3rem,5vw,3.4rem); line-height:1.05; margin:0 0 10px; font-weight:700;}
+.hero .tagline{font-style:italic; color:var(--blush); font-size:1.15rem; margin:0 0 18px; font-family:'Playfair Display',serif;}
+.hero p.meta{color:#E9D9C3; margin:0 0 26px; font-size:1rem;}
+.hero .btnrow{display:flex; gap:12px; flex-wrap:wrap;}
+.btn{display:inline-block; padding:12px 22px; text-decoration:none; font-family:'Lora',serif; font-weight:600; font-size:.95rem; border-radius:2px; cursor:pointer; border:1.5px solid transparent;}
+.btn-gold{background:var(--accent-2); color:var(--burgundy-deep);}
+.btn-outline{border-color:#E9D9C3; color:#F6E9D4;}
+.btn-line{background:none;border:1.5px solid var(--accent);color:var(--accent);}
+.hero-art{display:flex; justify-content:center;}
+.countdown{display:flex; gap:14px; margin-top:28px; flex-wrap:wrap;}
+.countdown .c{text-align:center;}
+.countdown .n{font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--accent-2);}
+.countdown .l{font-size:.72rem; letter-spacing:.06em; color:#D9C6AC;}
+.fellowships{margin-top:22px; font-size:.85rem; color:#D9C6AC; letter-spacing:.03em;}
+
+/* TITLES */
+.sec-title{font-size:2rem; margin:0 0 6px;}
+.sec-sub{color:var(--text-soft); margin:0 0 30px; max-width:640px;}
+
+/* SCHEDULE — ledger rows */
+.ledger{border-top:1px solid var(--line);}
+.row{display:grid; grid-template-columns:64px 1fr 150px 130px; gap:18px; align-items:start; padding:22px 0; border-bottom:1px solid var(--line);}
+@media(max-width:700px){.row{grid-template-columns:44px 1fr; }
+  .row .col-date,.row .col-actions{grid-column:2;}
+}
+.row .folio{font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--accent); opacity:.65;}
+.row h3{margin:0 0 4px; font-size:1.22rem;}
+.row .subtitle{font-style:italic; color:var(--text-soft); margin:0 0 6px; font-size:.95rem;}
+.row .books{font-size:.85rem; color:var(--text-soft);}
+.row .speaker{font-size:.86rem; color:var(--accent); margin-top:6px;}
+.col-date{font-size:.88rem; color:var(--text-soft);}
+.status{display:inline-block; font-size:.72rem; letter-spacing:.03em; padding:3px 9px; border-radius:2px; border:1px solid var(--line); margin-bottom:8px;}
+.status.live{border-color:var(--accent); color:var(--accent);}
+.col-actions{display:flex; flex-direction:column; gap:8px;}
+.link-btn{background:none;border:none;font:inherit;color:var(--accent);cursor:pointer;text-align:left;padding:0;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;}
+
+/* TEAM */
+.team-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:22px; margin-bottom:46px;}
+.speaker-card{border:1px solid var(--line); padding:20px; background:var(--surface);}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:12px;}
+.speaker-card h4{margin:0 0 4px;}
+.speaker-card .r{color:var(--text-soft); font-size:.85rem; margin:0 0 8px;}
+table.roster{width:100%; border-collapse:collapse; margin-bottom:30px; font-size:.92rem;}
+table.roster th, table.roster td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line);}
+table.roster th{color:var(--accent); font-weight:600; font-family:'Playfair Display',serif; font-weight:600;}
+.tbc{color:var(--text-soft); font-style:italic;}
+
+/* LIBRARY */
+.division{margin-bottom:34px;}
+.division h3{border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:4px; margin-bottom:14px;}
+.booklist{display:flex; flex-wrap:wrap; gap:10px;}
+.book-chip{border:1px solid var(--line); padding:8px 14px; font-size:.88rem; background:var(--surface); cursor:default;}
+
+/* ASK */
+form.ask{display:grid; gap:14px; max-width:560px;}
+form.ask label{font-size:.88rem; color:var(--text-soft); display:block; margin-bottom:5px;}
+form.ask input[type=text], form.ask select, form.ask textarea{width:100%; padding:11px 12px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-family:'Lora',serif; font-size:.96rem;}
+form.ask textarea{min-height:100px; resize:vertical;}
+.checkrow{display:flex; align-items:center; gap:8px; font-size:.9rem; color:var(--text-soft);}
+.qlist{margin-top:40px;}
+.qitem{border-left:3px solid var(--accent); padding:10px 16px; margin-bottom:12px; background:var(--surface);}
+.qitem .meta{font-size:.78rem; color:var(--text-soft);}
+
+/* ABOUT */
+.about-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; margin-top:24px;}
+.about-grid .f{border:1px solid var(--line); padding:14px; text-align:center; font-size:.9rem; background:var(--surface);}
+
+footer{background:var(--burgundy-deep); color:#D9C6AC; text-align:center; padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px)); font-size:.88rem;}
+footer strong{color:var(--accent-2);}
+.credit{margin-top:14px; font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; opacity:.45;}
+
+/* PRESENTATION MODE */
+#present{position:fixed; inset:0; background:var(--burgundy-deep); color:#F6E9D4; z-index:100; display:none; flex-direction:column;}
+#present.open{display:flex;}
+#present.open.kind-title{background:linear-gradient(180deg, rgba(60,15,27,.78), rgba(60,15,27,.9)), url('https://images.pexels.com/photos/36324703/pexels-photo-36324703/free-photo-of-close-up-of-an-open-book-with-sunlight.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;}
+#present.open.kind-opening{background:linear-gradient(180deg, rgba(60,15,27,.8), rgba(60,15,27,.92)), url('https://images.pexels.com/photos/6860841/pexels-photo-6860841.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;}
+#present.open.kind-recap{background:linear-gradient(180deg, rgba(60,15,27,.8), rgba(60,15,27,.92)), url('https://images.pexels.com/photos/14352408/pexels-photo-14352408.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;}
+#present.open.kind-lesson{background:linear-gradient(180deg, rgba(60,15,27,.78), rgba(60,15,27,.9)), url('https://images.pexels.com/photos/2258251/pexels-photo-2258251.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;}
+#present.open.kind-qa{background:linear-gradient(180deg, rgba(60,15,27,.8), rgba(60,15,27,.92)), url('https://images.pexels.com/photos/6860404/pexels-photo-6860404.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;}
+#present.open.kind-closing{background:linear-gradient(180deg, rgba(60,15,27,.8), rgba(60,15,27,.92)), url('https://images.pexels.com/photos/8955355/pexels-photo-8955355.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;}
+.pres-top{display:flex; justify-content:space-between; align-items:center; padding:14px 26px; font-size:.85rem; color:#D9C6AC;}
+.pres-bar{height:3px; background:rgba(255,255,255,.15);}
+.pres-bar i{display:block; height:100%; background:var(--accent-2); width:0%;}
+.pres-body{flex:1; display:flex; align-items:center; justify-content:center; text-align:center; padding:30px 8vw; position:relative; overflow:hidden;}
+.pres-slide-content{position:relative; z-index:1; background:rgba(20,6,10,.56); border:1px solid rgba(201,164,63,.35); padding:36px 42px; border-radius:4px; max-width:720px; backdrop-filter:blur(1px);}
+@media(max-width:600px){ .pres-slide-content{padding:24px 22px;} }
+.pres-body h2{font-size:clamp(1.6rem,4.5vw,2.6rem); margin:0 0 18px;}
+.pres-body .sub{font-style:italic; color:var(--blush); font-size:1.2rem; margin-bottom:22px;}
+.pres-body ul{list-style:none; padding:0; font-size:1.2rem; line-height:1.9;}
+.pres-nav{display:flex; justify-content:center; gap:16px; padding:22px; flex-wrap:wrap;}
+.pres-nav button{background:none; border:1.5px solid var(--accent-2); color:#F6E9D4; padding:9px 18px; font-family:'Lora',serif; cursor:pointer; font-size:.9rem;}
+.pres-nav button:hover{background:var(--accent-2); color:var(--burgundy-deep);}
+.pres-notes{font-size:.78rem; color:#B99; padding:0 26px 14px; text-align:center;}
+
+@media(max-width:600px){ .wrap{padding:0 16px;} section{padding:46px 0;} }
+
+/* PHOTOS */
+.photo-frame{border:1px solid rgba(201,164,63,.55); padding:10px; background:rgba(0,0,0,.1); box-shadow:0 14px 34px rgba(0,0,0,.28);}
+.photo-frame img{display:block; width:100%; max-width:380px; height:260px; object-fit:cover;}
+.photo-band{overflow:hidden; border-radius:3px; box-shadow:0 10px 26px rgba(0,0,0,.18);}
+.photo-band img{display:block; width:100%; max-width:700px; height:260px; object-fit:cover; margin:0 auto; filter:saturate(.95);}
+.photo-strip{overflow:hidden; border-radius:3px; margin-bottom:26px; box-shadow:0 10px 24px rgba(0,0,0,.16);}
+.photo-strip img{display:block; width:100%; height:200px; object-fit:cover;}
+
+/* BTP CHAT */
+#btpChat{position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:80;}
+#btpToggle{width:54px; height:54px; border-radius:50%; background:var(--accent-2); color:var(--burgundy-deep); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,.3);}
+#btpPanel{display:none; position:absolute; right:0; bottom:66px; width:300px; max-width:84vw; background:var(--surface); border:1px solid var(--line); border-radius:4px; box-shadow:0 8px 30px rgba(0,0,0,.3); flex-direction:column; overflow:hidden;}
+#btpPanel.open{display:flex;}
+.btp-head{background:var(--burgundy-deep); color:#F3E6D4; padding:12px 14px; display:flex; justify-content:space-between; align-items:flex-start;}
+.btp-sub{font-size:.65rem; color:#D9C6AC; letter-spacing:.05em; margin-top:2px;}
+#btpClose{background:none; border:none; color:#F3E6D4; font-size:1.3rem; cursor:pointer; line-height:1;}
+.btp-messages{flex:1; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:9px; font-size:.86rem; max-height:300px;}
+.btp-msg{padding:8px 11px; border-radius:3px; max-width:90%; line-height:1.45;}
+.btp-msg.bot{background:var(--bg); border:1px solid var(--line); align-self:flex-start;}
+.btp-msg.user{background:var(--accent-2); color:var(--burgundy-deep); align-self:flex-end;}
+.btp-form{display:flex; border-top:1px solid var(--line);}
+.btp-form input{flex:1; border:none; padding:10px 12px; background:var(--surface); color:var(--text); font-family:'Lora',serif; font-size:.86rem;}
+.btp-form input:focus{outline:none;}
+.btp-form button{border:none; background:var(--accent); color:#fff; padding:0 16px; cursor:pointer; font-family:'Lora',serif; font-size:.86rem;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="navrow">
+    <div class="brand">
+      <svg class="seal" viewBox="0 0 34 46" aria-hidden="true">
+        <rect x="3" y="2" width="28" height="36" rx="2" fill="#C9A43F"/>
+        <rect x="3" y="2" width="6" height="36" rx="2" fill="#8F6A1F"/>
+        <rect x="4" y="3" width="26" height="34" rx="1.5" fill="none" stroke="#3C0F1B" stroke-width="1"/>
+        <rect x="15.4" y="12" width="3.2" height="16" fill="#F6E9D4"/>
+        <rect x="10.5" y="16.5" width="13" height="3.2" fill="#F6E9D4"/>
+        <path d="M22 38 L22 44 L25 41 L28 44 L28 38 Z" fill="#5B1626"/>
+      </svg>
+      Beyond the Pages
+    </div>
+    <nav class="links" id="navlinks">
+      <a href="#home" data-v="home">Home</a>
+      <a href="#schedule" data-v="schedule">Schedule</a>
+      <a href="#team" data-v="team">Team</a>
+      <a href="#library" data-v="library">Library</a>
+      <a href="#ask" data-v="ask">Ask a Question</a>
+      <a href="#about" data-v="about">About</a>
+    </nav>
+    <a class="cta-pill" href="#schedule">Start Bible Study</a>
+  </div>
+</header>
+
+<section class="view active" id="home" data-view="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Beyond the Pages</h1>
+        <p class="tagline">Understanding the Word by Understanding Its World</p>
+        <p class="meta">A joint Bible study series · <strong>December 2026</strong> · Wednesdays &amp; Fridays · 19:00–20:00 hrs</p>
+        <div class="btnrow">
+          <a class="btn btn-gold" href="#schedule">View Programme Schedule</a>
+          <a class="btn btn-outline" href="#team">Meet Our Speakers</a>
+          <a class="btn btn-outline" href="#ask">Submit a Bible Question</a>
+        </div>
+        <div class="countdown" id="countdown"></div>
+        <div class="fellowships">YISDAF · SISDAF · DISDAF · HISDAF · NZIAF · WISDAF</div>
+      </div>
+      <div class="hero-art">
+        <div class="photo-frame">
+          <img src="https://images.pexels.com/photos/36324703/pexels-photo-36324703/free-photo-of-close-up-of-an-open-book-with-sunlight.jpeg?auto=compress&cs=tinysrgb&w=900" alt="An open Bible in warm sunlight" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:48px;">
+    <div class="eyebrow-rule"><span>Programme theme</span><div class="r"></div></div>
+    <h2 class="sec-title">Learning to Read Scripture with Understanding</h2>
+    <p class="sec-sub">Nine sessions carry us through the whole of the Old Testament — its Law, its history, its poetry, and its prophets — set against the historical and geographical world in which it was written.</p>
+  </div>
+  <div class="wrap">
+    <div class="photo-band">
+      <img src="https://images.pexels.com/photos/935944/pexels-photo-935944.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Reading the Bible together" loading="lazy">
+    </div>
+    <p style="text-align:center;color:var(--text-soft);font-style:italic;margin-top:14px;">Gathering together each session to read, discuss, and grow in understanding.</p>
+  </div>
+</section>
+
+<section class="view" id="schedule" data-view="schedule">
+  <div class="wrap">
+    <div class="eyebrow-rule"><span>December 2026</span><div class="r"></div></div>
+    <h2 class="sec-title">Study Schedule</h2>
+    <p class="sec-sub">Nine sessions, every Wednesday and Friday, 19:00–20:00 hrs.</p>
+    <div class="ledger" id="ledger"></div>
+  </div>
+</section>
+
+<section class="view" id="team" data-view="team">
+  <div class="wrap">
+    <div class="eyebrow-rule"><span>Our programme team</span><div class="r"></div></div>
+    <h2 class="sec-title">Elders &amp; Daily Duty Roster</h2>
+    <p class="sec-sub">Everyone serving across the nine sessions — speakers, moderators, and those leading each part of the programme.</p>
+    <div class="team-grid" id="speakers"></div>
+    <div id="rosters"></div>
+  </div>
+</section>
+
+<section class="view" id="library" data-view="library">
+  <div class="wrap">
+    <div class="eyebrow-rule"><span>The Bible library</span><div class="r"></div></div>
+    <h2 class="sec-title">The Old Testament, in Five Divisions</h2>
+    <p class="sec-sub">Explore the books covered across the series, organized the way the Old Testament itself is traditionally divided.</p>
+    <div class="photo-strip"><img src="https://images.pexels.com/photos/2258251/pexels-photo-2258251.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hands resting on an open Bible" loading="lazy"></div>
+    <div id="divisions"></div>
+  </div>
+</section>
+
+<section class="view" id="ask" data-view="ask">
+  <div class="wrap">
+    <div class="eyebrow-rule"><span>Ask a question</span><div class="r"></div></div>
+    <h2 class="sec-title">Ask a Bible Question</h2>
+    <p class="sec-sub">Submit before, during, or after any session. Saved privately in this browser for this demo; connect a database to collect submissions for the live programme.</p>
+    <form class="ask" id="askForm">
+      <div><label>Session</label>
+        <select id="qSession"></select>
+      </div>
+      <div><label>Category</label>
+        <select id="qCat">
+          <option>Biblical Interpretation</option><option>Historical Context</option>
+          <option>Theology and Doctrine</option><option>Biblical Characters</option>
+          <option>Prophecy</option><option>Practical Christian Living</option>
+          <option>General Bible Questions</option>
+        </select>
+      </div>
+      <div><label>Your question</label><textarea id="qText" placeholder="Type your question here..."></textarea></div>
+      <div><button type="submit" class="btn btn-gold" style="border:none;cursor:pointer;">Submit Question</button></div>
+    </form>
+    <p id="qConfirm" style="display:none;color:var(--accent);font-size:.92rem;margin-top:14px;"></p>
+  </div>
+</section>
+
+<section class="view" id="about" data-view="about">
+  <div class="wrap">
+    <div class="eyebrow-rule"><span>About the series</span><div class="r"></div></div>
+    <h2 class="sec-title">About Beyond the Pages</h2>
+    <p class="sec-sub" style="max-width:720px;">Beyond the Pages is a joint Old Testament study series held every Wednesday and Friday through December 2026, bringing together six fellowships for one shared hour of Scripture, history, and discussion each session. Rather than slides prepared separately for every meeting, this site serves as the shared presentation platform for every live Zoom session, as well as the home for the schedule, the team, the library, and the questions raised along the way.</p>
+    <div class="photo-strip"><img src="https://images.pexels.com/photos/8275631/pexels-photo-8275631.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="An open Bible" loading="lazy"></div>
+    <div class="about-grid">
+      <div class="f">YISDAF</div><div class="f">SISDAF</div><div class="f">DISDAF</div>
+      <div class="f">HISDAF</div><div class="f">NZIAF</div><div class="f">WISDAF</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>YISDAF · SISDAF · DISDAF · HISDAF · NZIAF · WISDAF</div>
+  <div style="margin-top:4px;">Beyond the Pages Bible Study Series · December 2026</div>
+  <div class="credit">Powered by CT Ministries</div>
+</footer>
+
+<!-- Presentation Mode -->
+<div id="present">
+  <div class="pres-top">
+    <span id="presCount">Session 1 of 9</span>
+    <span id="presTimer">—</span>
+    <button class="link-btn" style="color:#F6E9D4;" onclick="closePresent()">Exit ✕</button>
+  </div>
+  <div class="pres-bar"><i id="presBar"></i></div>
+  <div class="pres-body" id="presBody"></div>
+  <div class="pres-notes" id="presNotes"></div>
+  <div class="pres-nav">
+    <button onclick="presStep(-1)">← Previous</button>
+    <button onclick="toggleFullscreen()">Fullscreen</button>
+    <button onclick="presStep(1)">Next →</button>
+  </div>
+</div>
+
+<div id="btpChat">
+  <button id="btpToggle" aria-label="Open BTP Chat">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 4h16v12H8l-4 4V4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </button>
+  <div id="btpPanel">
+    <div class="btp-head">
+      <div><strong>BTP Chat</strong><div class="btp-sub">Powered by CT Ministries</div></div>
+      <button id="btpClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="btp-messages" id="btpMessages"></div>
+    <form id="btpForm" class="btp-form">
+      <input type="text" id="btpInput" placeholder="Ask about the programme…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const sessions = [
+ {n:1,date:"Dec 2 · Wednesday",title:"The Grand Library",sub:"An Introduction to the Bible and the Old Testament",books:[],topics:["Overview of the Bible","The Old Testament: purpose, structure and its five divisions"],speaker:"Elder Samson T.",
+   duty:{moderator:"Sis Cecece",prayer:"Congregation",song:"Br Daniel (HISDAF)",recap:"Sis Versatile (NZIAF)",qa:"Sis Cecece",closingRemarks:"Sis Cecece",closingPrayer:"Congregation"}},
+ {n:2,date:"Dec 4 · Friday",title:"The Books of the Law",sub:"The Foundation of God's People",books:["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"],speaker:"Elder Samson T.",division:"Books of the Law",
+   duty:{moderator:"Br Fellicien",prayer:"Congregation",song:"The Sinagas (DISDAF)",recap:"Sis Gugu (SISDAF)",qa:"Br Fellicien",closingRemarks:"Br Fellicien",closingPrayer:"Congregation"}},
+ {n:3,date:"Dec 9 · Wednesday",title:"Historical Books I",sub:"God at Work in Israel's Early History",books:["Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings"],speaker:"Elder Thabo J.",division:"Historical Books",
+   duty:{moderator:"Sis Olga",prayer:"Congregation",song:"Sis Wendy (SISDAF)",recap:"Br Vicente (YISDAF)",qa:"Sis Olga",closingRemarks:"Sis Olga",closingPrayer:"Congregation"}},
+ {n:4,date:"Dec 11 · Friday",title:"Historical Books II",sub:"From the Kingdom to Restoration",books:["1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther"],speaker:"Elder Thabo J.",division:"Historical Books",
+   duty:{moderator:"Br Lushomo",prayer:"Congregation",song:"Sis Ingride (WISDAF)",recap:"Br Mumbi (DISDAF)",qa:"Br Lushomo",closingRemarks:"Br Lushomo",closingPrayer:"Congregation"}},
+ {n:5,date:"Dec 16 · Wednesday",title:"Poetry and Wisdom",sub:"Faith, Worship and the Meaning of Life",books:["Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon"],speaker:"Elder Abu K.",division:"Poetry and Wisdom",
+   duty:{moderator:"Br Innocent",prayer:"Congregation",song:"Sis Nancy (NZIAF)",recap:"Br Lushomo (HISDAF)",qa:"Br Innocent",closingRemarks:"Br Innocent",closingPrayer:"Congregation"}},
+ {n:6,date:"Dec 18 · Friday",title:"The Major Prophets",sub:"God's Message to the Nations",books:["Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel"],speaker:"Elder Abu K.",division:"Major Prophets",
+   duty:{moderator:"Sis Esther",prayer:"Congregation",song:"Sis Lanar (YISDAF)",recap:"Br Solomon (SISDAF)",qa:"Sis Esther",closingRemarks:"Sis Esther",closingPrayer:"Congregation"}},
+ {n:7,date:"Dec 23 · Wednesday",title:"The Minor Prophets I",sub:"Calls to Return and Live Faithfully",books:["Hosea","Joel","Amos","Obadiah","Jonah","Micah"],speaker:"Elder Chikuta O.",division:"Minor Prophets",
+   duty:{moderator:"Br Louis",prayer:"Congregation",song:"The Somopawiros (DISDAF)",recap:"Br Romy (YISDAF)",qa:"Br Louis",closingRemarks:"Br Louis",closingPrayer:"Congregation"}},
+ {n:8,date:"Dec 25 · Friday",title:"The Minor Prophets II",sub:"Hope, Judgment and Restoration",books:["Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi"],speaker:"Elder Chikuta O.",division:"Minor Prophets",
+   duty:{moderator:"Br Talent (WISDAF)",prayer:"Congregation",song:"Congregation",recap:"Sis Gynie (YISDAF)",qa:"Br Talent (WISDAF)",closingRemarks:"Br Talent (WISDAF)",closingPrayer:"Congregation"}},
+ {n:9,date:"Dec 30 · Wednesday",title:"Open the Book",sub:"Bringing It All Together",topics:["Review of the Old Testament","Overview of all 39 books","Practical application for daily life"],speaker:"Elder Nzai",
+   duty:{moderator:"Sis Cecece",prayer:"Congregation",song:"Br Emmanue (NZIAF)",recap:"Br Abednego (DISDAF)",qa:"Sis Cecece",closingRemarks:"Sis Cecece",closingPrayer:"Congregation"}}
+];
+const dutyRoles = [
+  {label:"Programme Moderator / Host", key:"moderator"},
+  {label:"Opening Prayer Leader", key:"prayer"},
+  {label:"Opening Song Leader", key:"song"},
+  {label:"Recap Facilitator", key:"recap"},
+  {label:"Main Speaker", key:null},
+  {label:"Q&A Moderator", key:"qa"},
+  {label:"Closing Remarks", key:"closingRemarks"},
+  {label:"Closing Prayer Leader", key:"closingPrayer"}
+];
+const now = new Date();
+function sessionDate(s){ const map={2:1,4:1,9:1,11:1,16:1,18:1,23:1,25:1,30:1}; const d=parseInt(s.date.match(/\d+/)[0]); return new Date(2026,11,d,19,0); }
+function status(s){ const d=sessionDate(s); const diff=d-now; if(diff< -3600000*1.5) return "Completed"; if(diff<=0) return "Live"; return "Upcoming"; }
+
+// nav routing
+const views=document.querySelectorAll('.view');
+function route(){
+  let h=(location.hash||'#home').replace('#','');
+  if(!document.getElementById(h)) h='home';
+  views.forEach(v=>v.classList.toggle('active', v.id===h));
+  document.querySelectorAll('nav.links a').forEach(a=>a.classList.toggle('active', a.dataset.v===h));
+  window.scrollTo({top:0});
+}
+window.addEventListener('hashchange',route);
+
+// countdown
+function renderCountdown(){
+  const upcoming = sessions.find(s=>status(s)!=="Completed") || sessions[sessions.length-1];
+  const target = sessionDate(upcoming);
+  const el=document.getElementById('countdown');
+  function tick(){
+    let diff=target-new Date();
+    if(diff<0) diff=0;
+    const d=Math.floor(diff/86400000), h=Math.floor(diff/3600000)%24, m=Math.floor(diff/60000)%60, s=Math.floor(diff/1000)%60;
+    el.innerHTML = `<div class="c"><div class="n">${d}</div><div class="l">DAYS</div></div><div class="c"><div class="n">${h}</div><div class="l">HRS</div></div><div class="c"><div class="n">${m}</div><div class="l">MIN</div></div><div class="c"><div class="n">${s}</div><div class="l">SEC</div></div>`;
+  }
+  tick(); setInterval(tick,1000);
+}
+
+// schedule
+function renderSchedule(){
+  const el=document.getElementById('ledger');
+  el.innerHTML = sessions.map(s=>{
+    const st=status(s);
+    const bl = s.books && s.books.length ? s.books.join(', ') : (s.topics||[]).join(' · ');
+    return `<div class="row">
+      <div class="folio">${String(s.n).padStart(2,'0')}</div>
+      <div><span class="status ${st==='Live'?'live':''}">${st}</span><h3>${s.title}</h3><p class="subtitle">${s.sub}</p><p class="books">${bl}</p><p class="speaker">${s.speaker}</p></div>
+      <div class="col-date">${s.date}<br>19:00–20:00</div>
+      <div class="col-actions"><a class="link-btn" href="#schedule" onclick="viewLesson(${s.n});return false;">View Study</a><a class="link-btn" href="#" onclick="openPresent(${s.n});return false;">Present →</a></div>
+    </div>`;
+  }).join('');
+}
+function viewLesson(n){ alert('Full lesson page for Session '+n+' — add detailed content (historical background, key scriptures, discussion questions) via the admin dashboard.'); }
+
+// team
+function renderTeam(){
+  const speakers = [...new Map(sessions.map(s=>[s.speaker,s])).keys()].map(name=>{
+    const ss = sessions.filter(x=>x.speaker===name).map(x=>x.n);
+    return {name, ss};
+  });
+  document.getElementById('speakers').innerHTML = speakers.map(sp=>`
+    <div class="speaker-card"><div class="avatar">${sp.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+    <h4>${sp.name}</h4><p class="r">Sessions ${sp.ss.join(', ')}</p></div>`).join('');
+  document.getElementById('rosters').innerHTML = sessions.map(s=>`
+    <h3 style="margin-top:30px;">Session ${s.n} — ${s.title} <span style="font-size:.8rem;color:var(--text-soft);font-style:italic;">(${s.date})</span></h3>
+    <table class="roster"><thead><tr><th>Activity</th><th>Assigned</th></tr></thead><tbody>
+    ${dutyRoles.map(r=>`<tr><td>${r.label}</td><td>${r.key ? (s.duty[r.key] || '<span class="tbc">To Be Confirmed</span>') : s.speaker}</td></tr>`).join('')}
+    </tbody></table>`).join('');
+}
+
+// library
+function renderLibrary(){
+  const order=["Books of the Law","Historical Books","Poetry and Wisdom","Major Prophets","Minor Prophets"];
+  const el=document.getElementById('divisions');
+  el.innerHTML = order.map(div=>{
+    const books = [...new Set(sessions.filter(s=>s.division===div).flatMap(s=>s.books||[]))];
+    return `<div class="division"><h3>${div}</h3><div class="booklist">${books.map(b=>`<span class="book-chip">${b}</span>`).join('')}</div></div>`;
+  }).join('');
+}
+
+// ask a question
+function renderQSelect(){
+  document.getElementById('qSession').innerHTML = sessions.map(s=>`<option value="${s.n}">Session ${s.n} — ${s.title}</option>`).join('');
+}
+document.getElementById('askForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const text=document.getElementById('qText').value.trim();
+  if(!text) return;
+  try{ const qs=JSON.parse(localStorage.getItem('btp_questions')||'[]');
+    qs.push({session:document.getElementById('qSession').value, cat:document.getElementById('qCat').value, text, status:'Pending'});
+    localStorage.setItem('btp_questions', JSON.stringify(qs)); }catch(err){}
+  document.getElementById('qText').value='';
+  const c=document.getElementById('qConfirm'); c.textContent='Your question has been submitted. Thank you!'; c.style.display='block';
+  setTimeout(()=>c.style.display='none',4000);
+});
+
+// presentation mode
+let presIdx=0, presStepIdx=0, presTimerSec=0, presTimerOn=false, presInterval=null, presOpen=false;
+function presSlides(s){
+  const content = s.books&&s.books.length ? s.books : (s.topics||[]);
+  const d = s.duty;
+  return [
+    {kind:'title', h:s.title, sub:s.sub, body:[`Session ${s.n} · ${s.date}`,`Speaker: ${s.speaker}`]},
+    {kind:'opening', h:'Opening Prayer &amp; Song', sub:'5 min', body:[`Opening Remarks — ${d.moderator}`,`Opening Prayer — ${d.prayer}`,`Opening Song — ${d.song}`]},
+    {kind:'recap', h:'Recap', sub:'10 min', body:[`Led by ${d.recap}`,'A short review of the previous session before moving forward.']},
+    {kind:'lesson', h:'Main Lesson', sub:'25 min', body: content.length?content:['Lesson content to be added.'], note:`Taught by ${s.speaker}`},
+    {kind:'qa', h:'Questions &amp; Answers', sub:'15 min', body:[`Moderated by ${d.qa}`,'Open the floor — selected questions from the Ask a Question portal appear here.']},
+    {kind:'closing', h:'Closing Remarks &amp; Prayer', sub:'5 min', body:[`Closing Remarks — ${d.closingRemarks}`,`Closing Prayer — ${d.closingPrayer}`]}
+  ];
+}
+function openPresent(n){
+  presIdx = sessions.findIndex(s=>s.n===n); presStepIdx=0; presOpen=true;
+  presTimerSec=0; presTimerOn=true;
+  clearInterval(presInterval);
+  presInterval=setInterval(()=>{ if(presTimerOn){ presTimerSec++; const m=String(Math.floor(presTimerSec/60)).padStart(2,'0'); const s2=String(presTimerSec%60).padStart(2,'0'); document.getElementById('presTimer').textContent=m+':'+s2; } },1000);
+  renderPresent();
+}
+function closePresent(){ presOpen=false; document.getElementById('present').className=''; presTimerOn=false; }
+function renderPresent(){
+  const s=sessions[presIdx]; const slides=presSlides(s);
+  if(presStepIdx<0) presStepIdx=0; if(presStepIdx>=slides.length) presStepIdx=slides.length-1;
+  const sl=slides[presStepIdx];
+  document.getElementById('present').className = (presOpen?'open ':'')+'kind-'+sl.kind;
+  document.getElementById('presCount').textContent = `Session ${s.n} of ${sessions.length} · Slide ${presStepIdx+1}/${slides.length}`;
+  document.getElementById('presBar').style.width = ((presStepIdx+1)/slides.length*100)+'%';
+  document.getElementById('presBody').innerHTML = `<div class="pres-slide-content"><h2>${sl.h}</h2><p class="sub">${sl.sub}</p><ul>${sl.body.map(b=>`<li>${b}</li>`).join('')}</ul></div>`;
+  document.getElementById('presNotes').textContent = sl.note || 'Presenter note: keep pace with the timer — not visible to viewers on shared screen.';
+}
+function presStep(d){ presStepIdx+=d; renderPresent(); }
+function toggleFullscreen(){ const el=document.getElementById('present'); if(!document.fullscreenElement){ el.requestFullscreen && el.requestFullscreen(); } else { document.exitFullscreen && document.exitFullscreen(); } }
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('present').classList.contains('open')) return;
+  if(e.key==='ArrowRight') presStep(1);
+  if(e.key==='ArrowLeft') presStep(-1);
+  if(e.key==='Escape') closePresent();
+});
+
+// BTP Chat — a built-in programme assistant (rule-based, works fully offline, no external AI service)
+(function(){
+  const toggle=document.getElementById('btpToggle'), panel=document.getElementById('btpPanel'), closeBtn=document.getElementById('btpClose');
+  const messages=document.getElementById('btpMessages'), form=document.getElementById('btpForm'), input=document.getElementById('btpInput');
+  function addMsg(text, who){ const d=document.createElement('div'); d.className='btp-msg '+who; d.textContent=text; messages.appendChild(d); messages.scrollTop=messages.scrollHeight; }
+  let greeted=false;
+  toggle.addEventListener('click', ()=>{
+    panel.classList.toggle('open');
+    if(!greeted){ addMsg("Hello! I'm BTP Chat, your Beyond the Pages assistant. Ask me about any session, speaker, Bible books, the duty roster, how to submit a question, or anything about the Old Testament covered in this series.", 'bot'); greeted=true; }
+  });
+  closeBtn.addEventListener('click', ()=>panel.classList.remove('open'));
+  function findSession(t){
+    const m = t.match(/session\s*(\d)/i);
+    if(m) return sessions.find(s=>s.n===parseInt(m[1]));
+    for(const s of sessions){ if(t.includes(s.title.toLowerCase())) return s; }
+    // match by book name
+    for(const s of sessions){ if(s.books && s.books.some(b=>t.includes(b.toLowerCase()))) return s; }
+    return null;
+  }
+  // Bible knowledge base for richer answers
+  const bibleKnowledge = {
+    genesis:"Genesis covers creation, the fall, the flood, and the patriarchs Abraham, Isaac, Jacob and Joseph. It establishes God's covenant with Abraham.",
+    exodus:"Exodus tells of Israel's deliverance from Egypt under Moses, the crossing of the Red Sea, and receiving the Ten Commandments at Mount Sinai.",
+    leviticus:"Leviticus details the laws of holiness, sacrificial system, priestly duties, and festivals God gave Israel through Moses.",
+    numbers:"Numbers records Israel's 40-year wilderness journey, census records, and the challenges of faith before entering the Promised Land.",
+    deuteronomy:"Deuteronomy is Moses' farewell speeches, restating the Law before Israel enters Canaan. The name means 'second law.'",
+    joshua:"Joshua records the conquest and division of the Promised Land under Joshua's leadership after Moses' death.",
+    judges:"Judges covers a cycle of sin, oppression, repentance and deliverance through leaders like Deborah, Gideon, and Samson.",
+    ruth:"Ruth is a story of loyalty and redemption — a Moabite woman who became the great-grandmother of King David.",
+    psalms:"Psalms is a collection of 150 songs, hymns and prayers — many by David — covering praise, lament, thanksgiving and wisdom.",
+    proverbs:"Proverbs, mostly attributed to Solomon, is a collection of practical wisdom for daily living, beginning with 'The fear of the Lord is the beginning of knowledge.'",
+    job:"Job wrestles with suffering and the sovereignty of God through the story of a righteous man who loses everything yet holds to his faith.",
+    ecclesiastes:"Ecclesiastes, traditionally attributed to Solomon, reflects on the meaning of life 'under the sun' and concludes to fear God and keep His commandments.",
+    isaiah:"Isaiah is the greatest of the Major Prophets, with messianic prophecies (the virgin birth, the suffering servant) and visions of God's coming kingdom.",
+    jeremiah:"Jeremiah, the 'weeping prophet,' warned Judah of coming judgment and exile but also promised a new covenant written on the heart.",
+    ezekiel:"Ezekiel prophesied during the Babylonian exile — his visions include the valley of dry bones and a future restored temple.",
+    daniel:"Daniel, taken captive to Babylon, remained faithful through the lions' den and interpreted dreams, with apocalyptic visions of future kingdoms.",
+    hosea:"Hosea's marriage to an unfaithful wife pictures God's relentless love for wayward Israel.",
+    jonah:"Jonah was called to preach to Nineveh, fled, was swallowed by a great fish, and learned about God's mercy for all nations.",
+    malachi:"Malachi, the last Old Testament prophet, called for faithfulness in tithes and worship, and foretold Elijah's return before the Day of the Lord.",
+    pentateuch:"The Pentateuch (Torah) consists of the first five books — Genesis through Deuteronomy — traditionally attributed to Moses. They form the foundation of Israel's faith and law."
+  };
+  function reply(raw){
+    const t=raw.toLowerCase();
+    const s=findSession(t);
+    if(s){
+      if(/speaker|teach|lead|who.*(present|deliver)/.test(t)) return `Session ${s.n} — "${s.title}" is taught by ${s.speaker}.`;
+      if(/when|date|day|schedul|what time/.test(t)) return `Session ${s.n} — "${s.title}" is on ${s.date}, 19:00–20:00 hrs.`;
+      if(/book|cover|topic|about|what|learn/.test(t)){
+        let ans = (s.books&&s.books.length) ? `Session ${s.n} covers: ${s.books.join(', ')}.` : `Session ${s.n} covers: ${(s.topics||[]).join('; ')}.`;
+        ans += ` Subtitle: "${s.sub}".`;
+        return ans;
+      }
+      if(/moderat|host|prayer|song|recap|closing|duty|roster|who/.test(t)){
+        const d=s.duty;
+        return `Session ${s.n} roster:\n• Moderator/Host — ${d.moderator}\n• Opening Prayer — ${d.prayer}\n• Song Leader — ${d.song}\n• Recap — ${d.recap}\n• Speaker — ${s.speaker}\n• Q&A Moderator — ${d.qa}\n• Closing Remarks — ${d.closingRemarks}\n• Closing Prayer — ${d.closingPrayer}`;
+      }
+      return `Session ${s.n} — "${s.title}" (${s.sub}) is on ${s.date}, taught by ${s.speaker}. ${s.books&&s.books.length?'Books: '+s.books.join(', ')+'.':(s.topics?'Topics: '+s.topics.join('; ')+'.':'')}`;
+    }
+    // Bible book knowledge
+    for(const [key,info] of Object.entries(bibleKnowledge)){
+      if(t.includes(key)){ return info; }
+    }
+    // specific speaker queries
+    if(/samson/.test(t)) return "Elder Samson T. teaches Sessions 1 (The Grand Library) and 2 (The Books of the Law).";
+    if(/thabo/.test(t)) return "Elder Thabo J. teaches Sessions 3 (Historical Books I) and 4 (Historical Books II).";
+    if(/abu/.test(t)) return "Elder Abu K. teaches Sessions 5 (Poetry and Wisdom) and 6 (The Major Prophets).";
+    if(/chikuta/.test(t)) return "Elder Chikuta O. teaches Sessions 7 (The Minor Prophets I) and 8 (The Minor Prophets II).";
+    if(/nzai/.test(t)) return "Elder Nzai teaches Session 9 (Open the Book — Bringing It All Together).";
+    // general questions
+    if(/how many (books|session)/.test(t)) return "The series covers all 39 books of the Old Testament across 9 sessions in December 2026.";
+    if(/old testament/.test(t)) return "The Old Testament has 39 books divided into five sections: Books of the Law (5), Historical Books (12), Poetry & Wisdom (5), Major Prophets (5), and Minor Prophets (12). Beyond the Pages covers them all!";
+    if(/law|torah|pentateuch/.test(t)) return bibleKnowledge.pentateuch;
+    if(/prophet/.test(t)) return "The prophetic books are split into Major Prophets (Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel — Sessions 6) and Minor Prophets (Hosea through Malachi — Sessions 7 & 8). 'Major' and 'Minor' refer to length, not importance.";
+    if(/wisdom|poet/.test(t)) return "The Poetry & Wisdom books are Job, Psalms, Proverbs, Ecclesiastes, and Song of Solomon, covered in Session 5. They explore suffering, worship, practical wisdom, and love.";
+    if(/histor/.test(t)) return "The Historical Books (Joshua through Esther) cover Israel's entry into Canaan, the period of the judges, the united and divided kingdoms, exile, and return. Sessions 3 and 4 cover these 12 books.";
+    if(/ask|question|submit/.test(t)) return "You can submit a Bible question any time from the Ask a Question tab. Choose a session and category, type your question, and submit. All questions are saved for the moderators to review.";
+    if(/librar/.test(t)) return "The Bible Library tab lists every Old Testament book by its division — Law, Historical, Poetry & Wisdom, Major Prophets, and Minor Prophets — with details on each.";
+    if(/schedule|december|start|when.*begin|when.*start/.test(t)) return "Beyond the Pages runs every Wednesday and Friday in December 2026, 19:00–20:00 hrs. The first session is Dec 2 and the last is Dec 30. See the Study Schedule tab for all nine sessions.";
+    if(/team|roster|duty|elder|speaker/.test(t)) return "We have five speakers: Elder Samson T. (Sessions 1–2), Elder Thabo J. (Sessions 3–4), Elder Abu K. (Sessions 5–6), Elder Chikuta O. (Sessions 7–8), and Elder Nzai (Session 9). Visit the Team tab for the full duty roster for each session.";
+    if(/fellowship/.test(t)) return "Beyond the Pages is a joint series with six fellowships: YISDAF, SISDAF, DISDAF, HISDAF, NZIAF, and WISDAF.";
+    if(/present|zoom|slide|screen share/.test(t)) return "From the Study Schedule tab, click 'Present' next to any session to open its fullscreen presentation. Use arrow keys to navigate slides, and share your screen on Zoom. Press Escape to exit.";
+    if(/hello|hi|hey|greet/.test(t)) return "Hello! Welcome to Beyond the Pages. How can I help you? Ask me about sessions, speakers, Bible books, the schedule, or anything about the Old Testament.";
+    if(/thank/.test(t)) return "You're welcome! Feel free to ask anything else about the programme or the Bible books we're studying.";
+    if(/help/.test(t)) return "I can help with: session dates & times, speaker assignments, Bible books covered in each session, the duty roster, how to submit questions, information about any Old Testament book, and how to use the presentation mode. Just ask!";
+    if(/ct ministries/.test(t)) return "This website was built by CT Ministries to serve as the digital platform for the Beyond the Pages Bible Study Series.";
+    if(/what is beyond|about.*program/.test(t)) return "Beyond the Pages is a joint Old Testament Bible study series running every Wednesday and Friday through December 2026, bringing six fellowships together for nine one-hour sessions covering all 39 books of the Old Testament.";
+    if(/next session|upcoming/.test(t)){
+      const upcoming = sessions.find(x=>{const d=sessionDate(x); return d>new Date();});
+      if(upcoming) return `The next session is Session ${upcoming.n} — "${upcoming.title}" on ${upcoming.date}, taught by ${upcoming.speaker}.`;
+      return "All sessions have been completed. Check the schedule to review what was covered!";
+    }
+    return "I can help with session dates, speakers, Bible books covered, the duty roster, how to submit questions, or info about any Old Testament book. Try asking about a specific session (e.g. 'Session 3') or a book (e.g. 'tell me about Psalms').";
+  }
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const val=input.value.trim(); if(!val) return;
+    addMsg(val,'user'); input.value='';
+    setTimeout(()=>addMsg(reply(val),'bot'), 300);
+  });
+})();
+
+// init
+renderCountdown(); renderSchedule(); renderTeam(); renderLibrary(); renderQSelect(); route();
+</script>
+</body>
+</html>
